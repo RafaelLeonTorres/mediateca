@@ -482,6 +482,8 @@ Cada fase entrega algo que funciona de punta a punta: API, pantallas y pruebas.
 
 **Dónde vamos (20 de noviembre de 2026).** En `main` están las fases 0, 1, 2, 2b, 4, 5, 5b y 5c. La fase 3 (usuarios y permisos) está terminada: sus pruebas pasan y se probó en el navegador; falta su commit. Pendientes sueltos: la barra de música con una biblioteca de música real (fase 5), trabajar con ramas y pull requests (fase 0), y las versiones de la sección 2 (Npgsql EF Core 11 estable y PostgreSQL 19). Lo que sigue: el commit de la fase 3 y después la fase 6 (cierre para el portafolio).
 
+**Al 4 de diciembre de 2026.** La fase 3 tiene su commit y la fase 6 está terminada: el README con sus capturas y un recorrido en GIF, los datos de demostración con contenido libre y el proyecto terminado en mi sitio, con su artículo. Desde la fase 6 los cambios llegan a `main` por pull request. Siguen pendientes la barra de música con una biblioteca de música real (fase 5), las versiones de la sección 2, la prueba con un lector de pantalla y decidir si habrá demo pública.
+
 ### Fase 0. Base del proyecto
 - [x] Crear `F:\Respaldo\Respaldo\Cursos\JellifinClon` y copiar este `PLAN.md` a la raíz.
 - [x] `.gitignore`, `.editorconfig` y licencia MIT.
@@ -492,7 +494,7 @@ Cada fase entrega algo que funciona de punta a punta: API, pantallas y pruebas.
 - [x] `setup.ps1` y README con el primer arranque: un comando crea `.env`, revisa que los puertos estén libres (si alguno está ocupado o Windows lo reservó, usa el siguiente y lo guarda en `.env`), construye las imágenes y deja todo corriendo.
 - [x] GitHub Actions que compile y pruebe el backend y el frontend, y levante los tres contenedores.
 - [x] Cuando todo el esqueleto corrió en los contenedores: primer commit, commit de la CI y repositorio público en GitHub.
-- [ ] Trabajar con ramas y pull requests, como en el sitio, para que el workflow valide cada cambio antes de llegar a `main`.
+- [x] Trabajar con ramas y pull requests, como en el sitio, para que el workflow valide cada cambio antes de llegar a `main`. Desde la fase 6 (pull requests #1 a #3).
 
 **Entregable:** con `setup.ps1` (o `docker compose up -d --build --wait`) quedan corriendo `web`, `api` y `db`, y <http://localhost:8080> muestra que la API responde.
 
@@ -581,10 +583,10 @@ Cada fase entrega algo que funciona de punta a punta: API, pantallas y pruebas.
 **Entregable:** en un episodio sin subtítulos cargas un `.srt` desde el reproductor y se ve al instante; lo ven los demás usuarios con acceso y solo tú o un administrador lo pueden borrar.
 
 ### Fase 6. Cierre para el portafolio
-- [ ] README con descripción, capturas, diagrama y decisiones técnicas (el primer arranque ya está desde la fase 0).
-- [ ] Datos de demostración con contenido libre, por ejemplo las películas abiertas de Blender (Big Buck Bunny, Sintel) con licencia Creative Commons, en la carpeta de `MEDIA_PATH`, para que las capturas no muestren material con derechos de autor.
+- [x] README con descripción, capturas, diagrama y decisiones técnicas (el primer arranque ya está desde la fase 0). Las capturas y un recorrido en GIF están en `docs/capturas/`, con cómo se hicieron en su `LEEME.md`.
+- [x] Datos de demostración con contenido libre, por ejemplo las películas abiertas de Blender (Big Buck Bunny, Sintel) con licencia Creative Commons, en la carpeta de `MEDIA_PATH`, para que las capturas no muestren material con derechos de autor. Las capturas, el GIF y el video del artículo usan *Big Buck Bunny*, *Sintel* y *Tears of Steel* (CC BY 3.0) y el álbum *Ghosts I–IV* de Nine Inch Nails (CC BY-NC-SA 3.0); el crédito está en el README.
 - [x] Reconocer videos `.mov` (QuickTime): el escáner los toma y se sirven como `video/mp4` para que el navegador los reproduzca si traen H.264 y AAC.
-- [ ] En el sitio, agregar `url` (el repositorio de GitHub) y `status: done` al proyecto en `_data/projects.yml`.
+- [x] En el sitio, agregar `url` (el repositorio de GitHub) y `status: done` al proyecto en `_data/projects.yml`.
 
 ---
 

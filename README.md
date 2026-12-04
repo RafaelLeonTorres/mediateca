@@ -6,6 +6,21 @@ Gestor de contenido multimedia para tu propia colección de películas, series, 
 
 Proyecto de portafolio con **.NET 11**, **EF Core 11** (Code First), **PostgreSQL 18** y **Angular 22**, en cuatro contenedores de Docker.
 
+## Capturas
+
+Un recorrido de un poco más de medio minuto: el inicio, la búsqueda en la biblioteca de películas, la ficha de Big Buck Bunny con sus datos de OMDb, el reproductor con un salto a los dos minutos (al volver, la ficha ofrece continuar desde ahí) y un álbum que empieza a sonar en la barra de música. El mismo recorrido, en video y con más resolución, está en el [artículo de mi sitio](https://rafaelleontorres.github.io/mi-sitio2/blog/como-funciona-mediateca/).
+
+![Recorrido animado por el inicio, la búsqueda, la ficha de una película, el reproductor y un álbum de música](docs/capturas/demo.gif)
+
+| | |
+|---|---|
+| [![Ficha de Sintel: póster, año, calificación, duración, resumen y los botones Reproducir, Marcar como visto, Identificar y Actualizar metadatos](docs/capturas/ficha.webp)](docs/capturas/ficha.webp) | [![Reproductor con Sintel: subtítulos en español sacados del MKV y la vista Comparar del reescalado, con el divisor entre Original y Mejorado](docs/capturas/reproductor.webp)](docs/capturas/reproductor.webp) |
+| **Ficha.** Los datos y el póster que llegan de IMDb a través de OMDb. | **Reproductor.** Subtítulos sacados del MKV y la vista Comparar del reescalado: a la izquierda del divisor, el video original; a la derecha, el que procesa la tarjeta gráfica. |
+| [![Administración de bibliotecas: la de películas con sus metadatos de OMDb y su último escaneo, y el escaneo automático con su frecuencia, su zona horaria y los próximos escaneos](docs/capturas/escaneo.webp)](docs/capturas/escaneo.webp) | [![Diálogo Nuevo usuario: usuario, nombre visible, contraseña inicial, rol y las casillas de las bibliotecas que podrá ver](docs/capturas/usuario.webp)](docs/capturas/usuario.webp) |
+| **Bibliotecas.** Los conteos de metadatos, el último escaneo y el horario del escaneo automático con sus próximas ejecuciones. | **Usuarios.** Al crear un usuario, el administrador marca las bibliotecas que podrá ver. |
+
+Las capturas y el recorrido usan como contenido de demostración *Big Buck Bunny*, *Sintel* y *Tears of Steel* (Blender Foundation, CC BY 3.0) y el álbum *Ghosts I–IV* de Nine Inch Nails (CC BY-NC-SA 3.0). Cómo se hicieron: [docs/capturas/LEEME.md](docs/capturas/LEEME.md).
+
 ## Qué hace
 
 - **Bibliotecas** de películas, series, anime y música en cualquier carpeta de tus discos, elegidas desde la app. Los discos se montan de solo lectura.
@@ -17,7 +32,7 @@ Proyecto de portafolio con **.NET 11**, **EF Core 11** (Code First), **PostgreSQ
 
 ## Estado
 
-Las fases 0 a 5c están terminadas: primer arranque, bibliotecas y escaneo, worker con horario, usuarios y permisos, metadatos y reproducción. Falta la fase 6, el cierre para el portafolio (capturas y datos de demostración). El plan completo, con las fases y los criterios de aceptación, está en [PLAN.md](PLAN.md).
+Las fases 0 a 6 están terminadas: primer arranque, bibliotecas y escaneo, worker con horario, usuarios y permisos, metadatos, reproducción y el cierre para el portafolio (este README con sus capturas, los datos de demostración con contenido libre y el [artículo en mi sitio](https://rafaelleontorres.github.io/mi-sitio2/blog/como-funciona-mediateca/)). Falta probarlo con un lector de pantalla (lo tiene que hacer una persona) y decidir si habrá demo pública. El plan completo, con las fases y los criterios de aceptación, está en [PLAN.md](PLAN.md).
 
 ## Cómo está armado
 
