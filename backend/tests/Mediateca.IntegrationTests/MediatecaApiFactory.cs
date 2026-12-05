@@ -18,7 +18,7 @@ namespace Mediateca.IntegrationTests;
 /// </summary>
 public class MediatecaApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:18").Build();
+    private readonly PostgreSqlContainer _postgres = new PostgreSqlBuilder("postgres:19").Build();
     private readonly string _dataPath = Path.Combine(Path.GetTempPath(), $"mediateca-pruebas-{Guid.NewGuid():N}");
     private readonly string _mediaPath = Path.Combine(Path.GetTempPath(), $"mediateca-medios-{Guid.NewGuid():N}");
     private readonly string _drivesPath = Path.Combine(Path.GetTempPath(), $"mediateca-discos-{Guid.NewGuid():N}");

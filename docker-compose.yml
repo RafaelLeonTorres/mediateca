@@ -3,7 +3,7 @@
 #   web     nginx con el build de Angular; manda /api al contenedor "api".
 #   api     ASP.NET Core 11; crea o actualiza la base de datos al iniciar. Pone los escaneos en la cola.
 #   worker  corre los escaneos de la cola y el escaneo automático (Quartz). Arranca cuando la API está sana.
-#   db      PostgreSQL 18.
+#   db      PostgreSQL 19.
 # Primera vez: setup.ps1 en Windows, o en macOS y Linux los pasos del README.
 # La configuración (contraseña y puertos) sale de .env; ver .env.example.
 # Tus discos no se configuran aquí: setup.ps1 los monta de solo lectura en /discos/<letra> (api y worker)
@@ -13,7 +13,7 @@ name: mediateca
 
 services:
   db:
-    image: postgres:18
+    image: postgres:19
     restart: unless-stopped
     environment:
       POSTGRES_USER: mediateca
@@ -23,7 +23,7 @@ services:
       # Solo desde este equipo: para herramientas de base de datos y para correr la API fuera de Docker.
       - "127.0.0.1:${DB_PORT:-5433}:5432"
     volumes:
-      # Desde PostgreSQL 18, la imagen guarda los datos en un subdirectorio por versión de /var/lib/postgresql.
+      # Desde PostgreSQL 18, la imagen guarda los datos en un subdirectorio por versión de /var/lib/postgresql (con la 19, /var/lib/postgresql/19/docker).
       - pgdata:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U mediateca -d postgres"]
