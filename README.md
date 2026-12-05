@@ -4,7 +4,7 @@
 
 Gestor de contenido multimedia para tu propia colección de películas, series, anime y música: la organiza con sus metadatos y la reproduce en el navegador, con permisos por usuario. Toma como referencia la funcionalidad básica de [Jellyfin](https://jellyfin.org), con código, modelo de datos y diseño propios.
 
-Proyecto de portafolio con **.NET 11**, **EF Core 11** (Code First), **PostgreSQL 18** y **Angular 22**, en cuatro contenedores de Docker.
+Proyecto de portafolio con **.NET 11**, **EF Core 11** (Code First), **PostgreSQL 19** y **Angular 22**, en cuatro contenedores de Docker.
 
 ## Capturas
 
@@ -43,7 +43,7 @@ Cuatro contenedores con Docker Compose:
 | `web` | nginx con el build de Angular; manda `/api` a la API | 8080 |
 | `api` | API de ASP.NET Core 11; pone los escaneos en la cola | 5080, solo desde tu equipo |
 | `worker` | Corre los escaneos de la cola y el escaneo automático (Quartz) | ninguno |
-| `db` | PostgreSQL 18 | 5433, solo desde tu equipo |
+| `db` | PostgreSQL 19 | 5433, solo desde tu equipo |
 
 El navegador solo habla con `web`, así que la app y la API comparten origen: la cookie de sesión y el streaming de audio y video funcionan sin CORS ni tokens en las URL.
 
@@ -53,7 +53,7 @@ Los escaneos no corren dentro de la API: la API (o el escaneo automático) solo 
 flowchart LR
   B["Navegador<br/>Angular 22"] -- "páginas, /api con cookie y XSRF,<br/>video y audio con Range" --> W["web<br/>nginx"]
   W -- "/api" --> A["api<br/>ASP.NET Core 11"]
-  A --> D[("db<br/>PostgreSQL 18")]
+  A --> D[("db<br/>PostgreSQL 19")]
   K["worker<br/>.NET 11 y Quartz"] -- "toma escaneos de la cola<br/>y metadatos pendientes" --> D
   A -- "pone escaneos en la cola" --> D
   K --> F[["Tus discos (/discos) y /media<br/>solo lectura"]]
@@ -128,6 +128,22 @@ En macOS y Linux no hay script que monte los discos: hazlo con tu propio `docker
 - **Un escaneo termina con un aviso de "No se pudo leer…".** La carpeta de la biblioteca no estaba disponible (un disco desconectado, por ejemplo). El escaneo no borra nada de lo que ya estaba en el catálogo: conecta el disco, o corre `setup.ps1` si es nuevo, y vuelve a escanear.
 - **Un escaneo se queda en "En espera".** Los escaneos los corre el `worker`: si el contenedor no está corriendo, los escaneos se quedan en la cola y, pasados 30 segundos, la pantalla de bibliotecas lo avisa. Revisa `docker compose ps` y `docker compose logs worker`.
 - **Cambiaste `POSTGRES_PASSWORD` después del primer arranque.** La contraseña se fija cuando se crea el volumen de la base. Ejecuta `docker compose down -v` para empezar de cero; se borran los datos.
+
+### Pasar de PostgreSQL 18 a 19
+
+Las versiones anteriores de Mediateca usaban PostgreSQL 18, y la imagen de la 19 no arranca sobre una base creada con la 18: el contenedor `db` se detiene con un error que dice que hay datos en `/var/lib/postgresql/18/docker`. Si tienes datos que quieras conservar, respáldalos con los contenedores de la versión anterior corriendo y restáuralos en un volumen nuevo:
+
+1. Respalda la base dentro del contenedor y copia el respaldo a tu equipo: `docker compose exec -T db pg_dumpall -U mediateca -f /tmp/respaldo.sql` y `docker compose cp db:/tmp/respaldo.sql respaldo.sql`.
+2. Detén los contenedores y borra solo el volumen de la base: `docker compose down` y `docker volume rm mediateca_pgdata`. El volumen `appdata`, con los datos de la app, se queda.
+3. Actualiza el repositorio y levanta solo la base: `docker compose up -d --wait db`.
+4. Copia el respaldo al contenedor y restáuralo: `docker compose cp respaldo.sql db:/tmp/respaldo.sql` y `docker compose exec -T db psql -U mediateca -d postgres -q -f /tmp/respaldo.sql`. Los dos errores `already exists` (el rol y la base `mediateca`, que la imagen ya creó) son normales.
+5. `docker compose up -d`.
+
+El respaldo se escribe y se lee dentro del contenedor para que la consola no toque el archivo: en Windows PowerShell 5.1, `>` lo guardaría en UTF-16 y la tubería hacia `docker` cambiaría los acentos por `?`.
+
+Si ya actualizaste y `db` no arranca, tus datos siguen en el volumen: cambia por un momento la imagen de `db` a `postgres:18` en `docker-compose.yml`, levántala con `docker compose up -d --wait db` y sigue desde el paso 1; antes del paso 3, regrésala a `postgres:19`.
+
+Si no tienes nada que conservar, basta con `docker compose down -v` y volver a levantar.
 
 ## Uso diario
 

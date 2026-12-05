@@ -38,7 +38,7 @@ Dónde vive cada cosa:
 |---|---|
 | Backend | .NET 11 (C# 15) y ASP.NET Core 11 |
 | Datos | EF Core 11, Code First con migraciones |
-| Base de datos | PostgreSQL 18. La 19 salió el 19 de noviembre de 2026; pasar a ella queda pendiente porque pide migrar los datos (ver las notas) |
+| Base de datos | PostgreSQL 19 (salió el 19 de noviembre de 2026; el proyecto empezó con la 18 y pasó a la 19 el 4 de diciembre de 2026, ver las notas) |
 | Proveedor de EF | Npgsql.EntityFrameworkCore.PostgreSQL 11 |
 | Autenticación | ASP.NET Core Identity con cookie |
 | Frontend | Angular 22 (última 22.x), Angular Material, zoneless y Vitest |
@@ -55,7 +55,7 @@ Notas de versiones:
 - EF Core 11: las colecciones primitivas (`List<string>` como `text[]`) se configuran con `PrimitiveCollection`, ya no con `Property`.
 - **Quartz.NET 4.7.3:** solo se instala el paquete `Quartz`. En la serie 4.x, `Quartz.Extensions.Hosting` y `Quartz.Extensions.DependencyInjection` son paquetes vacíos: `AddQuartz` y `AddQuartzHostedService` ya vienen en `Quartz`. En 4.x, `IJob.Execute` devuelve `ValueTask` y recibe un `CancellationToken`.
 - **Npgsql EF Core 11:** al 20 de noviembre de 2026 sigue en preliminar (11.0.0-rc.3) y su mantenedor anunció la estable para esa misma semana. Cuando salga, se actualiza el paquete y se quita el fijado de EF Core 11.0.0 que explica el comentario de `Mediateca.Infrastructure.csproj`.
-- **PostgreSQL 19** salió el 19 de noviembre de 2026. Cambiar de versión no es solo cambiar la imagen: los datos del volumen `pgdata` son de la 18 y la 19 no arranca con ellos. Hace falta respaldar con `pg_dumpall` y restaurar en un volumen nuevo (o usar `pg_upgrade`), y cambiar la imagen en `docker-compose.yml` y en Testcontainers (`MediatecaApiFactory`).
+- **PostgreSQL 19** salió el 19 de noviembre de 2026 y el proyecto pasó a ella el 4 de diciembre de 2026 (rama `postgresql-19`): la imagen de `docker-compose.yml` y la de Testcontainers (`MediatecaApiFactory`), con las pruebas del backend (unitarias y de integración) en verde contra la 19. Cambiar de versión no es solo cambiar la imagen: los datos del volumen `pgdata` son de la 18 y la 19 no arranca con ellos. Quien ya tenga datos respalda con `pg_dumpall` y restaura en un volumen nuevo (o usa `pg_upgrade`); los pasos están en el README, sección «Pasar de PostgreSQL 18 a 19».
 
 ---
 
@@ -76,7 +76,7 @@ flowchart LR
       SCAN[Procesador de la cola de escaneos]
       CRON[Escaneo automático programado]
     end
-    DB[("db: PostgreSQL 18")]
+    DB[("db: PostgreSQL 19")]
   end
   FS[["Tus discos (/discos) y MEDIA_PATH (/media), solo lectura"]]
   DATA[["Datos de la app (/data): pósters y carátulas"]]
@@ -490,7 +490,7 @@ Cada fase entrega algo que funciona de punta a punta: API, pantallas y pruebas.
 - [x] Solución .NET 11 con `Api`, `Core`, `Infrastructure` y los dos proyectos de pruebas, generada con las plantillas oficiales y con la versión más reciente de cada paquete.
 - [x] Confirmar la versión de Npgsql EF Core 11: sigue en preliminar (11.0.0-rc.3), así que EF Core queda fijado en 11.0.0 hasta que salga la estable.
 - [x] App de Angular 22 con Angular Material y proxy hacia la API.
-- [x] Docker Compose con tres contenedores: `web` (nginx con Angular y proxy de `/api`), `api` y `db` (PostgreSQL 18), con healthchecks, volúmenes y puertos configurables en `.env`.
+- [x] Docker Compose con tres contenedores: `web` (nginx con Angular y proxy de `/api`), `api` y `db` (PostgreSQL 19), con healthchecks, volúmenes y puertos configurables en `.env`.
 - [x] `setup.ps1` y README con el primer arranque: un comando crea `.env`, revisa que los puertos estén libres (si alguno está ocupado o Windows lo reservó, usa el siguiente y lo guarda en `.env`), construye las imágenes y deja todo corriendo.
 - [x] GitHub Actions que compile y pruebe el backend y el frontend, y levante los tres contenedores.
 - [x] Cuando todo el esqueleto corrió en los contenedores: primer commit, commit de la CI y repositorio público en GitHub.
